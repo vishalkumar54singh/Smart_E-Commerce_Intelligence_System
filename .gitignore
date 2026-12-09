@@ -1,7 +1,8 @@
-# Python bytecode and cache
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
 
 # Virtual environments
 .venv/
@@ -9,10 +10,11 @@ venv/
 env/
 ENV/
 
-# Jupyter
+# Jupyter and test caches
 .ipynb_checkpoints/
+.pytest_cache/
 
-# Secrets and local environment settings
+# Local secrets and environment files
 .env
 .env.*
 !.env.example
@@ -21,7 +23,11 @@ credentials.*
 *.pem
 *.key
 
-# Editor and operating-system files
+# Local application and deployment state
+instance/
+.vercel/
+
+# Editors and operating systems
 .vscode/
 .idea/
 .DS_Store
@@ -32,8 +38,3 @@ desktop.ini
 *.log
 *.tmp
 *.bak
-
-# Common generated model artifacts (uncomment if you do not want to version them)
-# *.pkl
-# *.joblib
-# *.model

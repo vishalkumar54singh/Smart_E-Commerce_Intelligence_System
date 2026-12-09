@@ -1,0 +1,1627 @@
+
+/* ==========================================================
+   1. GLOBAL SETTINGS
+========================================================== */
+
+:root {
+    --navy: #071B33;
+    --navy-light: #102D4D;
+    --teal: #08B6AD;
+    --teal-dark: #079A94;
+    --blue: #2563EB;
+
+    --background: #F5F7FB;
+    --white: #FFFFFF;
+
+    --text: #172B4D;
+    --secondary: #64748B;
+    --border: #E5EAF1;
+
+    --shadow: 0 4px 16px rgba(23, 43, 77, 0.06);
+
+    --sidebar-width: 245px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* ==========================================================
+   2. SIDEBAR
+========================================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+
+    background: var(--navy);
+    color: var(--white);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px 0;
+    z-index: 1000;
+
+    overflow-y: auto;
+    transition: transform 0.25s ease;
+}
+
+.sidebar-brand {
+    text-align: center;
+    padding: 0 18px;
+}
+
+.brand-symbol {
+    font-size: 42px;
+    color: var(--teal);
+    margin-bottom: 8px;
+}
+
+.sidebar-brand h2 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.sidebar-brand h3 {
+    font-size: 19px;
+    color: var(--teal);
+    font-weight: 800;
+    margin-top: 0;
+    letter-spacing: 0.5px;
+}
+
+.brand-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    margin: 25px 20px;
+}
+
+.sidebar-section-label {
+    color: #94A3B8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    padding: 0 25px 12px;
+}
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-height: 55px;
+    padding: 12px 22px;
+
+    color: #D7E1EE;
+    font-size: 13px;
+    font-weight: 500;
+
+    border-left: 4px solid transparent;
+
+    transition: all 0.2s ease;
+}
+
+.sidebar-link i {
+    font-size: 19px;
+    width: 22px;
+    text-align: center;
+}
+
+.sidebar-link:hover {
+    color: var(--white);
+    background: rgba(255,255,255,0.08);
+}
+
+.sidebar-link.active {
+    color: var(--white);
+    background: linear-gradient(
+        90deg,
+        rgba(8,182,173,0.35),
+        rgba(8,182,173,0.12)
+    );
+
+    border-left-color: var(--teal);
+    font-weight: 700;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-bottom: 10px;
+}
+
+.external-icon {
+    font-size: 12px !important;
+    margin-left: auto;
+}
+
+
+/* ==========================================================
+   3. MAIN CONTENT
+========================================================== */
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.25s ease;
+}
+
+.sidebar-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-right: 2px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--secondary);
+    cursor: pointer;
+    font-size: 15px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sidebar-toggle-btn:hover {
+    color: var(--teal-dark);
+    border-color: var(--teal);
+}
+
+.mobile-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
+    padding: 0 30px;
+    background: var(--navy);
+    color: var(--white);
+    transition: margin-left 0.25s ease, width 0.25s ease;
+}
+
+.mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--white);
+    cursor: pointer;
+    font-size: 25px;
+}
+
+.topbar-sidebar-btn {
+    flex-shrink: 0;
+    margin: 0;
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--white);
+}
+
+.topbar-sidebar-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--white);
+}
+
+.mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.mobile-brand .brand-icon {
+    color: var(--teal);
+    font-size: 21px;
+}
+
+.sidebar-collapse-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    margin: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #D7E1EE;
+}
+
+.sidebar-collapse-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--white);
+}
+
+@media (min-width: 769px) {
+    body.sidebar-collapsed .sidebar {
+        transform: translateX(-100%);
+    }
+
+    body.sidebar-collapsed .main-content {
+        margin-left: 0;
+    }
+
+    body.sidebar-collapsed .mobile-topbar {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-topbar {
+        width: 100%;
+        height: 58px;
+        margin-left: 0;
+        gap: 15px;
+        padding: 0 17px;
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
+
+    .topbar-sidebar-btn {
+        display: none;
+    }
+
+    .mobile-brand {
+        font-size: 13px;
+    }
+
+    .mobile-brand .brand-icon {
+        font-size: 19px;
+    }
+}
+
+.page-container {
+    width: 100%;
+    max-width: 1700px;
+    margin: auto;
+    padding: 30px;
+    flex: 1;
+}
+
+
+/* ==========================================================
+   4. TOP HEADER
+========================================================== */
+
+.top-header {
+    position: sticky;
+    top: 64px;
+    z-index: 800;
+    min-height: 65px;
+    background: var(--white);
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 30px;
+}
+
+.breadcrumb-area {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.breadcrumb-area > i {
+    color: var(--secondary);
+}
+
+.breadcrumb-current {
+    color: var(--text);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.powerbi-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.powerbi-label i {
+    color: #E8A817;
+    font-size: 23px;
+}
+
+.header-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--border);
+}
+
+.report-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--secondary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+}
+
+
+/* ==========================================================
+   5. DASHBOARD INTRODUCTION
+========================================================== */
+
+.dashboard-intro {
+    margin-bottom: 26px;
+}
+
+.intro-heading {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+}
+
+.heading-accent {
+    width: 7px;
+    min-height: 58px;
+    background: var(--teal);
+    border-radius: 5px;
+}
+
+.intro-heading h1 {
+    font-size: clamp(25px, 3vw, 39px);
+    font-weight: 800;
+    letter-spacing: -1.3px;
+    margin-bottom: 5px;
+}
+
+.intro-heading p {
+    color: #475B78;
+    font-size: 15px;
+}
+
+.intro-description {
+    color: var(--secondary);
+    margin: 17px 0 0 23px;
+    max-width: 850px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   6. KPI CARDS
+========================================================== */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.kpi-card {
+    min-height: 115px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 20px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    box-shadow: var(--shadow);
+
+    transition: transform 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+}
+
+.kpi-icon {
+    min-width: 48px;
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        var(--teal),
+        var(--teal-dark)
+    );
+
+    color: var(--white);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
+}
+
+.kpi-content {
+    min-width: 0;
+}
+
+.kpi-title {
+    color: var(--secondary);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.kpi-value {
+    font-size: clamp(19px, 2vw, 26px);
+    font-weight: 800;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.kpi-description {
+    color: #94A3B8;
+    font-size: 10px;
+}
+
+
+/* ==========================================================
+   7. DASHBOARD SECTION
+========================================================== */
+
+.dashboard-section {
+    background: var(--white);
+    border-radius: 13px;
+
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+}
+
+.dashboard-section-header {
+    min-height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 22px;
+
+    background: var(--navy);
+    color: var(--white);
+}
+
+.dashboard-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dashboard-section-title i {
+    font-size: 21px;
+}
+
+.dashboard-section-title h2 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.preview-badge {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+
+    color: #BFFAF2;
+    background: rgba(8,182,173,0.18);
+
+    border: 1px solid rgba(8,182,173,0.4);
+
+    padding: 7px 10px;
+    border-radius: 5px;
+}
+
+.pdf-toolbar {
+    padding: 12px 18px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+.btn-pdf {
+    background: #FFF1F1;
+    color: #B42318;
+
+    border-radius: 6px;
+    padding: 9px 13px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.btn-pdf:hover {
+    background: #FFE2E2;
+    color: #B42318;
+}
+
+.dashboard-image-container {
+    position: relative;
+    min-height: 300px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #F8FAFC;
+    padding: 10px;
+}
+
+.dashboard-image {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.image-loading {
+    position: absolute;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--secondary);
+    font-size: 12px;
+}
+
+.image-loading.hidden {
+    display: none;
+}
+
+.dashboard-image-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px 18px;
+
+    background: #F8FAFC;
+    border-top: 1px solid var(--border);
+
+    color: var(--secondary);
+    font-size: 11px;
+}
+
+
+/* ==========================================================
+   8. INSIGHT BANNER
+========================================================== */
+
+.insight-banner {
+    margin-top: 16px;
+
+    padding: 16px 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    border: 1px solid #9CE9E4;
+    border-radius: 10px;
+
+    background: #E6FAF8;
+}
+
+.insight-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #C7F3EF;
+    color: var(--teal-dark);
+
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.insight-banner strong {
+    font-size: 13px;
+}
+
+.insight-banner p {
+    font-size: 11px;
+    color: var(--secondary);
+    margin: 4px 0 0;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   9. DASHBOARD NAVIGATION
+========================================================== */
+
+.dashboard-navigation {
+    margin: 20px 0 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.navigation-counter h2 {
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.navigation-counter span {
+    font-size: 10px;
+    color: var(--secondary);
+}
+
+.progress-indicators {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.progress-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+    background: #E2E8F0;
+
+    transition: all 0.2s ease;
+}
+
+.progress-step span {
+    width: 13px;
+    height: 13px;
+    background: #94A3B8;
+    border-radius: 50%;
+}
+
+.progress-step:hover {
+    background: #C7F3EF;
+}
+
+.progress-step.active {
+    background: #C7F3EF;
+}
+
+.progress-step.active span {
+    background: var(--teal);
+}
+
+.navigation-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 19px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: all 0.2s ease;
+}
+
+.previous-button {
+    color: var(--secondary);
+    background: #E8EDF4;
+}
+
+.previous-button:hover:not(:disabled) {
+    background: #DCE4EE;
+}
+
+.next-button {
+    color: var(--white);
+    background: var(--teal-dark);
+}
+
+.next-button:hover:not(:disabled) {
+    color: var(--white);
+    background: #067F79;
+}
+
+.nav-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================================
+   10. TECHNOLOGY SECTION
+========================================================== */
+
+.technology-section {
+    margin: 40px 0;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-eyebrow {
+    color: var(--teal-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+.section-heading p {
+    color: var(--secondary);
+    font-size: 13px;
+}
+
+.technology-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.technology-card {
+    min-height: 85px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    box-shadow: var(--shadow);
+
+    transition: all 0.2s ease;
+}
+
+.technology-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--teal);
+}
+
+.technology-card i {
+    color: var(--teal-dark);
+    font-size: 23px;
+}
+
+.technology-card span {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   11. PROJECT DETAILS AND ABOUT
+========================================================== */
+
+.content-page {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.page-hero {
+    margin-bottom: 28px;
+}
+
+.page-hero h1 {
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.page-hero p {
+    max-width: 800px;
+    color: var(--secondary);
+    line-height: 1.8;
+}
+
+.details-card {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 25px;
+    margin-bottom: 18px;
+
+    box-shadow: var(--shadow);
+}
+
+.details-card h2 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.details-card h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.details-card p,
+.details-card li {
+    color: #52647D;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.details-card ul {
+    padding-left: 22px;
+}
+
+.content-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--teal-dark);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.dashboard-list {
+    display: grid;
+    gap: 9px;
+}
+
+.dashboard-list a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+
+    background: #F7FAFC;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.dashboard-list a:hover {
+    background: #E6FAF8;
+}
+
+.dashboard-list-number {
+    color: var(--teal-dark);
+    font-weight: 800;
+}
+
+.dashboard-list a i {
+    margin-left: auto;
+}
+
+.technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.technology-list span {
+    padding: 8px 12px;
+
+    background: #E6FAF8;
+    color: #087F79;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.github-card {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.github-card p {
+    color: #CBD5E1;
+}
+
+.github-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    background: var(--teal);
+    color: var(--white);
+
+    border-radius: 7px;
+    padding: 12px 17px;
+
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.github-button:hover {
+    color: var(--white);
+    background: var(--teal-dark);
+}
+
+
+/* ==========================================================
+   12. ABOUT PAGE
+========================================================== */
+
+.about-hero-card {
+    padding: 35px;
+
+    border-radius: 14px;
+
+    background: var(--navy);
+    color: var(--white);
+
+    margin-bottom: 20px;
+}
+
+.about-icon {
+    font-size: 35px;
+    color: var(--teal);
+    margin-bottom: 15px;
+}
+
+.about-hero-card h2 {
+    font-size: 24px;
+    font-weight: 800;
+    max-width: 700px;
+    margin-bottom: 15px;
+}
+
+.about-hero-card p {
+    color: #CBD5E1;
+    line-height: 1.9;
+    max-width: 800px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.about-card-icon {
+    color: var(--teal-dark);
+    font-size: 25px;
+    margin-bottom: 13px;
+}
+
+.workflow-list {
+    display: grid;
+    gap: 18px;
+}
+
+.workflow-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.workflow-item > span {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #E6FAF8;
+    color: var(--teal-dark);
+
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+.workflow-item h4 {
+    font-size: 13px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.workflow-item p {
+    margin: 0;
+}
+
+.primary-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    background: var(--teal-dark);
+    color: var(--white);
+
+    border-radius: 8px;
+    padding: 12px 17px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.primary-action:hover {
+    background: #067F79;
+    color: var(--white);
+}
+
+
+/* ==========================================================
+   13. ERROR PAGE
+========================================================== */
+
+.error-page {
+    min-height: 65vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.error-icon {
+    font-size: 45px;
+    color: var(--teal);
+}
+
+.error-page h1 {
+    font-size: 75px;
+    font-weight: 800;
+}
+
+.error-page h2 {
+    font-weight: 700;
+}
+
+.error-page p {
+    color: var(--secondary);
+    margin: 10px 0 20px;
+}
+
+
+/* ==========================================================
+   14. FOOTER
+========================================================== */
+
+.site-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+
+    gap: 15px;
+
+    border-top: 1px solid var(--border);
+    background: var(--white);
+
+    padding: 18px 30px;
+}
+
+.site-footer p {
+    grid-column: 2;
+    color: var(--secondary);
+    font-size: 10px;
+    margin: 0;
+    text-align: center;
+}
+
+.site-footer a {
+    grid-column: 3;
+    justify-self: end;
+    color: var(--teal-dark);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   15. MOBILE NAVIGATION
+========================================================== */
+
+.sidebar-overlay {
+    display: none;
+}
+
+
+/* ==========================================================
+   16. TABLET RESPONSIVENESS
+========================================================== */
+
+@media (max-width: 1100px) {
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .technology-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .dashboard-navigation {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* ==========================================================
+   17. MOBILE RESPONSIVENESS
+========================================================== */
+
+@media (max-width: 768px) {
+
+    :root {
+        --sidebar-width: 245px;
+    }
+
+    .mobile-menu-btn {
+        font-size: 25px;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        top: 0;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+
+        background: rgba(0,0,0,0.45);
+        z-index: 950;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .top-header {
+        top: 58px;
+        top: 58px;
+        min-height: 50px;
+        padding: 0 15px;
+    }
+
+    .header-right {
+        gap: 8px;
+    }
+
+    .powerbi-label span {
+        display: none;
+    }
+
+    .header-divider {
+        display: none;
+    }
+
+    .report-status {
+        font-size: 9px;
+    }
+
+    .page-container {
+        padding: 20px 14px;
+    }
+
+    .intro-heading h1 {
+        font-size: 26px;
+    }
+
+    .intro-heading p {
+        font-size: 12px;
+    }
+
+    .intro-description {
+        font-size: 12px;
+        margin-left: 0;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .kpi-card {
+        min-height: 110px;
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .kpi-icon {
+        width: 37px;
+        min-width: 37px;
+        height: 37px;
+        font-size: 16px;
+    }
+
+    .kpi-title {
+        font-size: 10px;
+    }
+
+    .kpi-value {
+        font-size: 17px;
+    }
+
+    .kpi-description {
+        font-size: 8px;
+    }
+
+    .dashboard-section-title h2 {
+        font-size: 12px;
+    }
+
+    .preview-badge {
+        font-size: 8px;
+    }
+
+    .dashboard-image-container {
+        min-height: 170px;
+        padding: 4px;
+    }
+
+    .dashboard-image-note {
+        align-items: flex-start;
+        line-height: 1.6;
+    }
+
+    .dashboard-navigation {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .navigation-counter {
+        width: 100%;
+        text-align: center;
+    }
+
+    .progress-indicators {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .navigation-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-button {
+        flex: 1;
+        padding: 12px 8px;
+    }
+
+    .technology-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .details-card {
+        padding: 18px;
+    }
+
+    .about-hero-card {
+        padding: 23px;
+    }
+
+    .about-hero-card h2 {
+        font-size: 20px;
+    }
+
+    .site-footer {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding: 18px;
+    }
+
+}
+
+
+/* ==========================================================
+   18. SMALL MOBILE
+========================================================== */
+
+@media (max-width: 380px) {
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-card {
+        min-height: 90px;
+    }
+
+    .breadcrumb-area {
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    .report-status {
+        font-size: 8px;
+    }
+
+}
+
+
+/* Readable text scale shared by every page */
+body {
+    font-size: 15px;
+}
+
+.sidebar-section-label {
+    font-size: 12px;
+}
+
+.sidebar-link {
+    font-size: 14px;
+}
+
+.breadcrumb-area {
+    font-size: 15px;
+}
+
+.powerbi-label {
+    font-size: 13px;
+}
+
+.report-status {
+    font-size: 12px;
+}
+
+.intro-heading p,
+.intro-description,
+.page-hero p,
+.about-hero-card p,
+.error-page p {
+    font-size: 15px;
+}
+
+.kpi-title {
+    font-size: 14px;
+}
+
+.kpi-description {
+    font-size: 12px;
+}
+
+.dashboard-section-title h2 {
+    font-size: 17px;
+}
+
+.preview-badge,
+.navigation-counter span,
+.technology-list span {
+    font-size: 12px;
+}
+
+.pdf-toolbar,
+.image-loading,
+.dashboard-image-note,
+.insight-banner p,
+.section-heading p,
+.details-card p,
+.details-card li {
+    font-size: 14px;
+}
+
+.btn-pdf,
+.content-link,
+.dashboard-list a,
+.github-button,
+.primary-action,
+.nav-button {
+    font-size: 14px;
+}
+
+.insight-banner strong {
+    font-size: 16px;
+}
+
+.navigation-counter span {
+    font-size: 13px;
+}
+
+.section-eyebrow {
+    font-size: 12px;
+}
+
+.technology-card span {
+    font-size: 13px;
+}
+
+.details-card h3,
+.workflow-item h4 {
+    font-size: 18px;
+}
+
+.site-footer p,
+.site-footer a {
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .sidebar-link {
+        font-size: 14px;
+    }
+
+    .breadcrumb-area {
+        font-size: 12px;
+    }
+
+    .report-status {
+        font-size: 11px;
+    }
+
+    .intro-heading p,
+    .intro-description,
+    .page-hero p,
+    .about-hero-card p,
+    .error-page p {
+        font-size: 14px;
+    }
+
+    .kpi-title {
+        font-size: 12px;
+    }
+
+    .kpi-value {
+        font-size: 19px;
+    }
+
+    .kpi-description {
+        font-size: 10px;
+    }
+
+    .dashboard-section-title h2 {
+        font-size: 14px;
+    }
+
+    .preview-badge {
+        font-size: 10px;
+    }
+
+    .pdf-toolbar,
+    .dashboard-image-note,
+    .insight-banner p,
+    .section-heading p,
+    .details-card p,
+    .details-card li {
+        font-size: 13px;
+    }
+
+    .nav-button,
+    .primary-action {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    .breadcrumb-area {
+        font-size: 11px;
+    }
+
+    .report-status {
+        font-size: 11px;
+    }
+
+    .kpi-title {
+        font-size: 11px;
+    }
+
+    .kpi-value {
+        font-size: 18px;
+    }
+
+    .kpi-description {
+        font-size: 11px;
+    }
+}

@@ -1,0 +1,222 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+About Project | Smart E-Commerce
+{% endblock %}
+
+
+{% block content %}
+
+<section class="content-page">
+
+    <div class="page-hero">
+
+        <span class="section-eyebrow">
+            ABOUT THE PROJECT
+        </span>
+
+        <h1>Turning E-Commerce Data into Insights</h1>
+
+        <p>
+            A data analytics and business intelligence
+            project developed using Python, SQL,
+            Machine Learning and Power BI.
+        </p>
+
+    </div>
+
+
+    <div class="about-hero-card">
+
+        <div class="about-icon">
+            <i class="bi bi-bar-chart-line-fill"></i>
+        </div>
+
+        <h2>
+            Smart E-Commerce Demand & Operations
+            Intelligence System
+        </h2>
+
+        <p>
+            This project demonstrates an end-to-end
+            data analytics workflow, starting with
+            raw datasets and moving through data
+            preparation, analysis, machine learning
+            experiments and business intelligence reporting.
+        </p>
+
+    </div>
+
+
+    <div class="about-grid">
+
+        <div class="details-card">
+
+            <i class="bi bi-bullseye about-card-icon"></i>
+
+            <h3>Why This Project?</h3>
+
+            <p>
+                To explore how e-commerce data can
+                be analyzed to understand sales,
+                customers, products and delivery
+                operations.
+            </p>
+
+        </div>
+
+
+        <div class="details-card">
+
+            <i class="bi bi-database about-card-icon"></i>
+
+            <h3>Data-Driven Analysis</h3>
+
+            <p>
+                The project uses the Brazilian Olist
+                dataset and combines multiple data
+                sources for analytical exploration.
+            </p>
+
+        </div>
+
+
+        <div class="details-card">
+
+            <i class="bi bi-cpu about-card-icon"></i>
+
+            <h3>Machine Learning</h3>
+
+            <p>
+                Machine learning notebooks explore
+                demand forecasting, customer inactivity
+                and anomaly detection.
+            </p>
+
+        </div>
+
+
+        <div class="details-card">
+
+            <i class="bi bi-display about-card-icon"></i>
+
+            <h3>Business Intelligence</h3>
+
+            <p>
+                Power BI dashboards present the
+                analytical work through six
+                organized dashboard pages.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="details-card workflow-card">
+
+        <h2>Project Workflow</h2>
+
+        <div class="workflow-list">
+
+            <div class="workflow-item">
+
+                <span>01</span>
+
+                <div>
+                    <h4>Data Collection</h4>
+                    <p>Load the original Olist datasets.</p>
+                </div>
+
+            </div>
+
+
+            <div class="workflow-item">
+
+                <span>02</span>
+
+                <div>
+                    <h4>Data Preparation</h4>
+                    <p>Clean and prepare datasets using Python.</p>
+                </div>
+
+            </div>
+
+
+            <div class="workflow-item">
+
+                <span>03</span>
+
+                <div>
+                    <h4>Data Analysis</h4>
+                    <p>Explore patterns using Python and SQL.</p>
+                </div>
+
+            </div>
+
+
+            <div class="workflow-item">
+
+                <span>04</span>
+
+                <div>
+                    <h4>Machine Learning</h4>
+                    <p>Perform exploratory ML experiments.</p>
+                </div>
+
+            </div>
+
+
+            <div class="workflow-item">
+
+                <span>05</span>
+
+                <div>
+                    <h4>Power BI Reporting</h4>
+                    <p>Present findings using dashboards.</p>
+                </div>
+
+            </div>
+
+
+            <div class="workflow-item">
+
+                <span>06</span>
+
+                <div>
+                    <h4>Website Presentation</h4>
+                    <p>Showcase the project through Flask.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>Explore the Dashboards</h2>
+
+        <p>
+            Navigate through the six dashboard
+            previews to explore the analytical
+            perspectives of this project.
+        </p>
+
+        <a href="{{ url_for('dashboard', dashboard_id=1) }}"
+           class="primary-action">
+
+            Explore Dashboards
+
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

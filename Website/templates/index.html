@@ -1,0 +1,355 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ current_dashboard.title }} | Smart E-Commerce
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+<section class="dashboard-intro">
+
+    <div class="intro-heading">
+
+        <div class="heading-accent"></div>
+
+        <div>
+
+            <h1>
+                {{ current_dashboard.title }}
+            </h1>
+
+            <p>
+                Smart E-Commerce Demand & Operations
+                Intelligence System
+            </p>
+
+        </div>
+
+    </div>
+
+    <p class="intro-description">
+
+        An end-to-end analytics solution that transforms
+        Brazilian e-commerce data into actionable business
+        insights using Python, SQL, Machine Learning,
+        and Power BI.
+
+    </p>
+
+</section>
+
+
+<!-- KPI CARDS -->
+<section class="kpi-grid">
+
+    {% for kpi in kpis %}
+
+    <div class="kpi-card">
+
+        <div class="kpi-icon">
+            <i class="bi {{ kpi.icon }}"></i>
+        </div>
+
+        <div class="kpi-content">
+
+            <p class="kpi-title">
+                {{ kpi.title }}
+            </p>
+
+            <h2 class="kpi-value">
+                {{ kpi.value }}
+            </h2>
+
+            <span class="kpi-description">
+                {{ kpi.description }}
+            </span>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+
+<!-- DASHBOARD VIEWER -->
+<section class="dashboard-section">
+
+    <div class="dashboard-section-header">
+
+        <div class="dashboard-section-title">
+
+            <i class="bi bi-cart3"></i>
+
+            <h2>
+                {{ current_dashboard.title }} Dashboard
+            </h2>
+
+        </div>
+
+        <span class="preview-badge">
+
+            <i class="bi bi-image"></i>
+
+            STATIC PREVIEW
+
+        </span>
+
+    </div>
+
+
+    <!-- PDF OPTION -->
+    {% if pdf_available %}
+
+    <div class="pdf-toolbar">
+
+        <span>
+            Complete dashboard PDF is also available.
+        </span>
+
+        <a href="{{ url_for('dashboard_pdf') }}"
+           target="_blank"
+           class="btn-pdf">
+
+            <i class="bi bi-file-pdf"></i>
+
+            Open Full PDF
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- SCREENSHOT -->
+    <div class="dashboard-image-container">
+
+        <div class="image-loading" id="imageLoading">
+
+            <div class="spinner-border text-info"
+                 role="status">
+
+                <span class="visually-hidden">
+                    Loading...
+                </span>
+
+            </div>
+
+            <p>Loading dashboard preview...</p>
+
+        </div>
+
+
+        <img
+            src="{{ url_for('dashboard_image', dashboard_id=current_dashboard.id) }}"
+            alt="{{ current_dashboard.title }} Power BI dashboard screenshot"
+            class="dashboard-image"
+            id="dashboardImage"
+            loading="eager">
+
+    </div>
+
+
+    <div class="dashboard-image-note">
+
+        <i class="bi bi-info-circle"></i>
+
+        This is a static screenshot of the original
+        Power BI report. Interactive filters and slicers
+        are not available in this preview.
+
+    </div>
+
+</section>
+
+
+<!-- INSIGHT MESSAGE -->
+<section class="insight-banner">
+
+    <div class="insight-icon">
+
+        <i class="bi bi-lightbulb-fill"></i>
+
+    </div>
+
+    <div>
+
+        <strong>Explore the complete report</strong>
+
+        <p>
+            Navigate through six analytical perspectives
+            covering sales, demand, customers, products,
+            operations and machine learning.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD NAVIGATION -->
+<section class="dashboard-navigation">
+
+    <div class="navigation-counter">
+
+        <h2 id="pageCounter">
+            {{ "%02d"|format(current_dashboard.id) }} / 06
+        </h2>
+
+        <span>Dashboard Pages</span>
+
+    </div>
+
+
+    <div class="progress-indicators"
+         id="progressIndicators">
+
+        {% for item in dashboards %}
+
+        <a
+            href="{{ url_for('dashboard', dashboard_id=item.id) }}"
+            class="progress-step
+            {% if item.id == current_dashboard.id %}
+            active
+            {% endif %}"
+            aria-label="Open {{ item.title }}"
+            title="{{ item.title }}">
+
+            <span></span>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="navigation-buttons">
+
+        {% if current_dashboard.id > 1 %}
+
+        <a
+            href="{{ url_for('dashboard', dashboard_id=current_dashboard.id - 1) }}"
+            class="nav-button previous-button">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Previous
+
+        </a>
+
+        {% else %}
+
+        <button class="nav-button previous-button"
+                disabled>
+
+            <i class="bi bi-arrow-left"></i>
+
+            Previous
+
+        </button>
+
+        {% endif %}
+
+
+        {% if current_dashboard.id < 6 %}
+
+        <a
+            href="{{ url_for('dashboard', dashboard_id=current_dashboard.id + 1) }}"
+            class="nav-button next-button">
+
+            Next Dashboard
+
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+        {% else %}
+
+        <button class="nav-button next-button"
+                disabled>
+
+            Next Dashboard
+
+            <i class="bi bi-arrow-right"></i>
+
+        </button>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- TECHNOLOGIES -->
+<section class="technology-section">
+
+    <div class="section-heading">
+
+        <span class="section-eyebrow">
+            TECHNOLOGY STACK
+        </span>
+
+        <h2>Technologies Behind This Project</h2>
+
+        <p>
+            Tools used to build the analytics solution.
+        </p>
+
+    </div>
+
+
+    <div class="technology-grid">
+
+        <div class="technology-card">
+            <i class="bi bi-filetype-py"></i>
+            <span>Python</span>
+        </div>
+
+        <div class="technology-card">
+            <i class="bi bi-table"></i>
+            <span>Pandas</span>
+        </div>
+
+        <div class="technology-card">
+            <i class="bi bi-calculator"></i>
+            <span>NumPy</span>
+        </div>
+
+        <div class="technology-card">
+            <i class="bi bi-bar-chart"></i>
+            <span>Matplotlib</span>
+        </div>
+
+        <div class="technology-card">
+            <i class="bi bi-graph-up"></i>
+            <span>Seaborn</span>
+        </div>
+
+        <div class="technology-card">
+            <i class="bi bi-database"></i>
+            <span>MySQL</span>
+        </div>
+
+        <div class="technology-card">
+            <i class="bi bi-cpu"></i>
+            <span>Scikit-learn</span>
+        </div>
+
+        <div class="technology-card">
+            <i class="bi bi-bar-chart-fill"></i>
+            <span>Power BI</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

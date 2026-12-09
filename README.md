@@ -74,6 +74,13 @@ Smart_E-Commerce_Demand_&_Operations_Intelligence_System/
 ├── 07_Reports/
 ├── 08_Presentation/
 ├── 09_Outputs/
+├── Website/
+│   ├── static/
+│   └── templates/
+├── app.py
+├── requirements.txt
+├── requirements-analysis.txt
+├── .env.example
 └── README.md
 ```
 
@@ -105,11 +112,53 @@ Activate the environment on Windows:
 .venv\Scripts\activate
 ```
 
-Install the required packages:
+Install the analysis and website dependencies:
 
 ```bash
-python -m pip install pandas numpy matplotlib seaborn scikit-learn jupyter ipykernel
+python -m pip install -r requirements-analysis.txt
 ```
+
+### Run the Flask website locally
+
+The web app uses the lightweight dependencies in `requirements.txt`. To set up
+a web-only environment, install those dependencies instead:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Create a local `.env` file from the safe example and replace the placeholder
+`SECRET_KEY` with a unique random value. Keep `.env` private and do not commit it.
+
+PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+macOS/Linux:
+
+```bash
+cp .env.example .env
+```
+
+Run the app and open `http://127.0.0.1:5000/`:
+
+```bash
+python app.py
+```
+
+### Deploy the Flask website to Vercel
+
+1. Commit and push the website files to GitHub.
+2. Import the repository in Vercel and use the repository root as the project root.
+3. Add `SECRET_KEY` as a Vercel environment variable using a unique random value.
+4. Set `FLASK_DEBUG` to `false`. Set `GITHUB_URL` only if the repository URL differs from the default.
+5. Deploy. Vercel detects the Flask app from `app.py` and `requirements.txt`; the standard setup does not need a custom build command or `vercel.json`.
+
+Keep the `Website/` directory, dashboard screenshots in `05_Power_BI/`, and
+the KPI summary under `09_Outputs/tables/` in the deployment. The optional
+PDF route expects `05_Power_BI/Smart_Demand_Intelligence.pdf`.
 
 ### 3. Run the notebooks
 
@@ -154,8 +203,7 @@ The repository brings together data analysis, SQL, machine learning experiments,
 
 ---
 
-<<<<<<< HEAD
-Recommended process:
+### Recommended SQL process
 
 1. Review and update the local file paths in `00_database_setup.sql`.
 2. Create/load the database using the setup script.

@@ -1,0 +1,365 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Project Details | Smart E-Commerce
+{% endblock %}
+
+
+{% block content %}
+
+<section class="content-page">
+
+    <div class="page-hero">
+
+        <span class="section-eyebrow">
+            PROJECT DOCUMENTATION
+        </span>
+
+        <h1>Project Details</h1>
+
+        <p>
+            Understanding the business problem,
+            analytical methodology and technologies
+            behind the project.
+        </p>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>01. Project Overview</h2>
+
+        <p>
+            Smart E-Commerce Demand & Operations
+            Intelligence System is an end-to-end
+            analytics project based on the Brazilian
+            Olist E-Commerce dataset.
+        </p>
+
+        <p>
+            The project combines Python, SQL,
+            Machine Learning and Power BI to analyze
+            sales demand, customer behavior,
+            product performance and delivery operations.
+        </p>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>02. Business Problem</h2>
+
+        <p>
+            E-commerce businesses generate data from
+            orders, customers, products, payments,
+            sellers and deliveries. Analyzing these
+            different data sources can help understand
+            business performance and operational patterns.
+        </p>
+
+        <p>
+            This project explores how analytical methods
+            can transform these datasets into useful
+            business information.
+        </p>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>03. Project Objectives</h2>
+
+        <ul>
+            <li>Analyze sales and order trends.</li>
+            <li>Understand customer purchasing behavior.</li>
+            <li>Identify high-performing product categories.</li>
+            <li>Evaluate delivery performance.</li>
+            <li>Experiment with demand forecasting.</li>
+            <li>Explore unusual order patterns.</li>
+            <li>Present findings through Power BI dashboards.</li>
+        </ul>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>04. Dataset Information</h2>
+
+        <p>
+            The project uses the Brazilian E-Commerce
+            Public Dataset by Olist.
+        </p>
+
+        <p>
+            The dataset includes information about
+            orders, customers, products, sellers,
+            payments, reviews and deliveries.
+        </p>
+
+        <a
+            href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="content-link">
+
+            <i class="bi bi-box-arrow-up-right"></i>
+
+            View Dataset on Kaggle
+
+        </a>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>05. Data Cleaning and Preparation</h2>
+
+        <p>
+            Python and Pandas were used in the
+            data preparation workflow.
+        </p>
+
+        <ul>
+            <li>Loading source datasets.</li>
+            <li>Inspecting missing values.</li>
+            <li>Cleaning and standardizing data.</li>
+            <li>Preparing datasets for analysis.</li>
+            <li>Creating features for further analysis.</li>
+        </ul>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>06. Exploratory Data Analysis</h2>
+
+        <p>
+            Exploratory analysis examines historical
+            sales, revenue, customer, product and
+            delivery patterns.
+        </p>
+
+        <p>
+            Pandas, NumPy, Matplotlib and Seaborn
+            support this analytical process.
+        </p>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>07. SQL Analytics</h2>
+
+        <p>
+            MySQL is used for database management
+            and structured analytical queries.
+        </p>
+
+        <p>
+            The SQL scripts cover basic analysis,
+            customer analysis, product analysis,
+            delivery analysis, business KPIs and
+            Power BI views.
+        </p>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>08. Customer Intelligence</h2>
+
+        <p>
+            Customer analysis explores purchasing
+            behavior, customer features, segments
+            and inactivity-risk experiments.
+        </p>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>09. Product Intelligence</h2>
+
+        <p>
+            Product analysis explores category
+            revenue, sales volume, selling prices
+            and seller performance.
+        </p>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>10. Operations Analytics</h2>
+
+        <p>
+            Operations analysis examines delivery
+            duration, estimated delivery performance,
+            seller operations and freight patterns.
+        </p>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>11. Demand Forecasting</h2>
+
+        <p>
+            The project includes exploratory
+            machine learning experiments using
+            historical order data to estimate demand.
+        </p>
+
+        <p>
+            These forecasts should be treated as
+            experimental estimates rather than
+            production forecasting services.
+        </p>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>12. Anomaly Detection</h2>
+
+        <p>
+            Anomaly detection experiments explore
+            unusual order and operational patterns.
+        </p>
+
+        <p>
+            An identified anomaly is not necessarily
+            fraud or a confirmed business issue.
+        </p>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>13. Power BI Dashboards</h2>
+
+        <p>
+            The Power BI report contains six
+            dashboard pages intended to present
+            different perspectives of the analytics project.
+        </p>
+
+        <div class="dashboard-list">
+
+            {% for item in dashboards %}
+
+            <a href="{{ url_for('dashboard', dashboard_id=item.id) }}">
+
+                <span class="dashboard-list-number">
+                    {{ "%02d"|format(item.id) }}
+                </span>
+
+                <span>{{ item.title }}</span>
+
+                <i class="bi bi-arrow-up-right"></i>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>14. Technologies Used</h2>
+
+        <div class="technology-list">
+
+            <span>Python</span>
+            <span>Pandas</span>
+            <span>NumPy</span>
+            <span>Matplotlib</span>
+            <span>Seaborn</span>
+            <span>Scikit-learn</span>
+            <span>MySQL</span>
+            <span>SQL</span>
+            <span>Jupyter Notebook</span>
+            <span>Power BI</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>15. Limitations and Future Improvements</h2>
+
+        <ul>
+            <li>
+                The analysis is based on historical
+                Brazilian e-commerce data.
+            </li>
+
+            <li>
+                Demand forecasts are exploratory estimates.
+            </li>
+
+            <li>
+                Customer inactivity is a proxy label,
+                not confirmed customer churn.
+            </li>
+
+            <li>
+                Anomaly detection identifies unusual
+                patterns, not confirmed fraud.
+            </li>
+
+            <li>
+                Dashboard data connections and
+                analytical outputs require validation
+                before final reporting.
+            </li>
+        </ul>
+
+    </div>
+
+
+    <div class="details-card github-card">
+
+        <h2>Explore the Source Code</h2>
+
+        <p>
+            Visit the GitHub repository to explore
+            the notebooks, SQL scripts, datasets
+            and project documentation.
+        </p>
+
+        <a href="{{ github_url }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="github-button">
+
+            <i class="bi bi-github"></i>
+
+            View GitHub Repository
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
