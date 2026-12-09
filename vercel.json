@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "excludeFiles": "{01_Raw_Data/**,02_Clean_Data/**,03_Python/**,04_SQL/**,06_ML/**,07_Reports/**,08_Presentation/**,09_Outputs/charts/**,09_Outputs/predictions/**,05_Power_BI/*.pbix}"
+    }
+  }
+}

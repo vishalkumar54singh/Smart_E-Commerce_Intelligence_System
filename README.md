@@ -154,7 +154,7 @@ python app.py
 2. Import the repository in Vercel and use the repository root as the project root.
 3. Add `SECRET_KEY` as a Vercel environment variable using a unique random value.
 4. Set `FLASK_DEBUG` to `false`. Set `GITHUB_URL` only if the repository URL differs from the default.
-5. Deploy. Vercel detects the Flask app from `app.py` and `requirements.txt`; the standard setup does not need a custom build command or `vercel.json`.
+5. Deploy. Vercel detects the Flask app from `app.py` and `requirements.txt`; no custom build command is needed. The included `vercel.json` excludes analysis-only data and artifacts from the function bundle while retaining the website, dashboard screenshots, PDF, and KPI tables.
 
 Keep the `Website/` directory, dashboard screenshots in `05_Power_BI/`, and
 the KPI summary under `09_Outputs/tables/` in the deployment. The optional
