@@ -79,6 +79,7 @@ Smart_E-Commerce_Demand_&_Operations_Intelligence_System/
 │   └── templates/
 ├── app.py
 ├── requirements.txt
+├── requirements-analysis.txt
 ├── .env.example
 └── README.md
 ```
@@ -111,10 +112,16 @@ Activate the environment on Windows:
 .venv\Scripts\activate
 ```
 
-Install the project dependencies:
+Install the website dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
+```
+
+For the notebooks and analytics tools, install the additional dependencies:
+
+```bash
+python -m pip install -r requirements-analysis.txt
 ```
 
 ### Run the Flask website locally
@@ -146,7 +153,7 @@ python app.py
 2. Import the repository in Vercel and use the repository root as the project root.
 3. Add `SECRET_KEY` as a Vercel environment variable using a unique random value.
 4. Set `FLASK_DEBUG` to `false`. Set `GITHUB_URL` only if the repository URL differs from the default.
-5. Deploy. Vercel detects the Flask app from `app.py` and `requirements.txt`; no custom build command is needed. The included `vercel.json` excludes analysis-only data and artifacts from the function bundle while retaining the website, dashboard screenshots, PDF, and KPI tables.
+5. Deploy. Vercel detects the Flask app from `app.py` and `requirements.txt`; no custom build command is needed. The root requirements file contains only web runtime dependencies, keeping Jupyter and the scientific analysis packages out of the function bundle. The included `vercel.json` also excludes analysis-only data and artifacts while retaining the website, dashboard screenshots, PDF, and KPI tables.
 
 Keep the `Website/` directory, dashboard screenshots in `05_Power_BI/`, and
 the KPI summary under `09_Outputs/tables/` in the deployment. The optional
@@ -350,5 +357,5 @@ The current project outputs have previously reported the following exploratory r
 
 This repository is intended as a learning and portfolio project demonstrating a workflow across data cleaning, exploratory analysis, SQL, dashboards, and introductory machine learning.
 
-**Current status:** The repository is organized for deployment, with one consolidated `requirements.txt`, a deployable Flask website, dashboard images, PDF export, KPI tables, notebooks, SQL scripts, and a Power BI file. Before reporting final delivery KPIs or reconnecting the PBIX, re-run the operations analysis with the delivered-status filter and validate refresh behavior in the target Power BI/MySQL environment.
+**Current status:** The repository is organized for deployment, with separate web and analysis dependency files, a deployable Flask website, dashboard images, PDF export, KPI tables, notebooks, SQL scripts, and a Power BI file. Before reporting final delivery KPIs or reconnecting the PBIX, re-run the operations analysis with the delivered-status filter and validate refresh behavior in the target Power BI/MySQL environment.
 **Dataset:** [Kaggle — Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
