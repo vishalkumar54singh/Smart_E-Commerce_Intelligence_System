@@ -79,7 +79,6 @@ Smart_E-Commerce_Demand_&_Operations_Intelligence_System/
 │   └── templates/
 ├── app.py
 ├── requirements.txt
-├── requirements-analysis.txt
 ├── .env.example
 └── README.md
 ```
@@ -112,20 +111,13 @@ Activate the environment on Windows:
 .venv\Scripts\activate
 ```
 
-Install the analysis and website dependencies:
-
-```bash
-python -m pip install -r requirements-analysis.txt
-```
-
-### Run the Flask website locally
-
-The web app uses the lightweight dependencies in `requirements.txt`. To set up
-a web-only environment, install those dependencies instead:
+Install the project dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+### Run the Flask website locally
 
 Create a local `.env` file from the safe example and replace the placeholder
 `SECRET_KEY` with a unique random value. Keep `.env` private and do not commit it.
@@ -301,7 +293,7 @@ The current project outputs have previously reported the following exploratory r
 - The anomaly analysis previously flagged roughly 20.8% of eligible orders with the IQR rule and about 2% with Isolation Forest. The two methods use different criteria, so their percentages should not be interpreted as interchangeable.
 - Earlier analysis identified `health_beauty` as a leading category by item revenue and `bed_bath_table` as a leading category by units in the saved category summaries. Verify against the latest generated table before using these claims in a final report.
 
-**Delivery KPI validation is still pending.** Some canceled orders in this dataset have delivery timestamps. The operations notebook should filter delivery metrics using both `order_status == 'delivered'` and valid delivery timestamps, and the SLA classification should label non-delivered orders separately. Re-run the operations notebook and refresh any dependent SQL/Power BI results before treating delivery metrics as final.
+**Delivery validation is required before executive use.** Some canceled orders in this dataset have delivery timestamps. Delivery and SLA measures must filter by `order_status == 'delivered'` and require a valid delivered-customer timestamp. Re-run dependent notebooks and refresh SQL/Power BI outputs after correcting these filters.
 
 ## 16. Limitations and validation notes
 
@@ -358,5 +350,5 @@ The current project outputs have previously reported the following exploratory r
 
 This repository is intended as a learning and portfolio project demonstrating a workflow across data cleaning, exploratory analysis, SQL, dashboards, and introductory machine learning.
 
-**Current status:** Core analysis assets and the Power BI file are present. Final delivery metrics still need the status-filter correction described above, and Power BI refresh should be checked in the target environment. The written report and presentation are planned follow-up deliverables.
+**Current status:** The repository is organized for deployment, with one consolidated `requirements.txt`, a deployable Flask website, dashboard images, PDF export, KPI tables, notebooks, SQL scripts, and a Power BI file. Before reporting final delivery KPIs or reconnecting the PBIX, re-run the operations analysis with the delivered-status filter and validate refresh behavior in the target Power BI/MySQL environment.
 **Dataset:** [Kaggle — Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
