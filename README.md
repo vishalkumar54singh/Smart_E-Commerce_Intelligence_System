@@ -80,6 +80,7 @@ Smart_E-Commerce_Demand_&_Operations_Intelligence_System/
 ├── app.py
 ├── requirements.txt
 ├── requirements-analysis.txt
+├── .python-version
 ├── .env.example
 └── README.md
 ```
@@ -126,7 +127,7 @@ python -m pip install -r requirements-analysis.txt
 
 ### Run the Flask website locally
 
-Create a local `.env` file from the safe example and replace the placeholder
+Create a local `.env` file from the example and replace the placeholder
 `SECRET_KEY` with a unique random value. Keep `.env` private and do not commit it.
 
 PowerShell:
@@ -153,7 +154,7 @@ python app.py
 2. Import the repository in Vercel and use the repository root as the project root.
 3. Add `SECRET_KEY` as a Vercel environment variable using a unique random value.
 4. Set `FLASK_DEBUG` to `false`. Set `GITHUB_URL` only if the repository URL differs from the default.
-5. Deploy. Vercel detects the Flask app from `app.py` and `requirements.txt`; no custom build command is needed. The root requirements file contains only web runtime dependencies, keeping Jupyter and the scientific analysis packages out of the function bundle. The included `vercel.json` also excludes analysis-only data and artifacts while retaining the website, dashboard screenshots, PDF, and KPI tables.
+5. Deploy. Vercel detects the Flask app from `app.py` and `requirements.txt`; no custom build command is needed. Python 3.12 is pinned in `.python-version`. The root requirements file contains only web runtime dependencies, keeping Jupyter and scientific analysis packages out of the function bundle. The included `vercel.json` also excludes analysis-only data and artifacts while retaining the website, dashboard screenshots, PDF, and KPI tables.
 
 Keep the `Website/` directory, dashboard screenshots in `05_Power_BI/`, and
 the KPI summary under `09_Outputs/tables/` in the deployment. The optional
